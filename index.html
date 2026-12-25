@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c3a"><title>LapSmartTKA — Belajar Menuju Garis Finis</title>
+<style>
+:root{--orange:#ff7900;--orange2:#ffad52;--blue:#2864d9;--sky:#8cb9ff;--navy:#101c3a;--ink:#17233d;--muted:#71809b;--paper:#f5f7fc;--white:#fff;--line:#e7ebf3;--shadow:0 14px 35px rgba(16,28,58,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+/* Decorative racing atmosphere */
+.race-stripe{height:7px;background:repeating-linear-gradient(135deg,var(--orange) 0 12px,var(--white) 12px 20px,var(--blue) 20px 32px)}
+.login-screen{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--navy);overflow:hidden}.login-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(25px,5vw,68px);color:white;background:radial-gradient(ellipse at 15% 15%,#4b80e5 0 12%,transparent 45%),linear-gradient(145deg,#183d8e,#101c3a 68%);isolation:isolate}.login-art:before,.login-art:after{content:"";position:absolute;z-index:-1;border-radius:50%;transform:rotate(-24deg)}.login-art:before{width:125%;height:38%;left:-12%;top:25%;background:var(--orange);box-shadow:0 18px 0 rgba(255,255,255,.92),0 38px 0 rgba(40,100,217,.8)}.login-art:after{width:120%;height:20%;left:-10%;bottom:-7%;background:rgba(255,255,255,.9);filter:blur(1px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.7px;font-size:21px}.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--orange);display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 7px 18px #ff790055}.art-copy{max-width:520px;margin:70px 0 60px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#ffd1a5}.art-copy h1{font-size:clamp(38px,5.6vw,70px);line-height:.98;letter-spacing:-3px;margin:15px 0;-webkit-text-stroke:1.2px #101c3a;paint-order:stroke fill}.art-copy p{max-width:390px;color:#17233d;line-height:1.7}.art-bottom{font-size:12px;color:#dbe5ff;display:flex;align-items:center;gap:10px}.checkers{display:inline-grid;grid-template-columns:repeat(4,8px);gap:2px;transform:skew(-15deg)}.checkers i{width:8px;height:8px;background:white}.checkers i:nth-child(2n){background:#19294d}
+.login-side{display:grid;place-items:center;padding:28px;background:#f5f7fc}.login-card{width:min(100%,410px);background:white;border:1px solid #edf0f6;border-radius:25px;padding:clamp(23px,4vw,38px);box-shadow:0 22px 65px #08163118}.login-card h2{font-size:27px;letter-spacing:-1px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 25px}.field{display:block;margin:15px 0}.field span{display:block;font-size:12px;font-weight:750;margin-bottom:8px}.field input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;outline:none;background:#fbfcff}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2864d91c}.primary{width:100%;border:0;border-radius:12px;height:49px;background:linear-gradient(100deg,var(--orange),#ff9e32);color:white;font-weight:850;box-shadow:0 8px 18px #ff790033}.demo-note{font-size:11px;color:#8792a7;text-align:center;line-height:1.5;margin:16px 0 0}.login-error{font-size:12px;color:#c2410c;margin-top:10px;min-height:17px}.login-footer{font-size:11px;color:#8a94a8;text-align:center;margin-top:23px}
+/* Dashboard */
+.app{min-height:100vh}.topbar{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:5}.topbar .brand{font-size:18px}.top-right{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted)}.avatar{width:34px;height:34px;border-radius:50%;background:#e8efff;color:var(--blue);display:grid;place-items:center;font-weight:900}.layout{display:grid;grid-template-columns:220px 1fr;max-width:1250px;margin:auto;min-height:calc(100vh - 68px)}.sidebar{background:white;border-right:1px solid var(--line);padding:22px 14px}.nav-label{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#a1aabc;padding:12px 12px 8px}.nav-btn{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:11px;color:#62708a;font-size:13px;font-weight:700;margin:2px 0}.nav-btn.active,.nav-btn:hover{background:#fff1e5;color:#e66d00}.nav-btn .ico{display:inline-block;width:25px}.side-tip{margin:28px 5px 0;padding:14px;border-radius:15px;background:linear-gradient(145deg,#15316e,#2864d9);color:white;font-size:12px;line-height:1.55}.side-tip strong{display:block;font-size:13px;margin-bottom:5px}.main{padding:27px clamp(16px,3vw,36px) 55px;min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px}.welcome h1{font-size:clamp(23px,3vw,31px);letter-spacing:-1.2px;margin:0 0 6px}.welcome p{font-size:13px;color:var(--muted);margin:0}.date-pill{white-space:nowrap;padding:9px 12px;border-radius:30px;background:white;border:1px solid var(--line);font-size:11px;color:#66738c}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:23px 25px;background:linear-gradient(110deg,#ff7900,#ff9f38 48%,#2864d9 100%);color:white;box-shadow:var(--shadow);margin-bottom:19px}.hero:after{content:"🏁";position:absolute;right:25px;top:18px;font-size:66px;opacity:.22;transform:rotate(-12deg)}.hero small{font-size:10px;font-weight:900;letter-spacing:1.7px;opacity:.9}.hero h2{font-size:clamp(21px,3vw,29px);margin:8px 0 6px;letter-spacing:-.8px}.hero p{font-size:12px;max-width:470px;line-height:1.6;margin:0;color:#fff8ef}.hero .track{height:5px;background:#ffffff55;border-radius:8px;margin-top:17px;max-width:420px;overflow:hidden}.hero .track i{display:block;width:8%;height:100%;background:white;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.stat-top{display:flex;align-items:center;justify-content:space-between;color:#7d89a0;font-size:11px}.stat-icon{font-size:19px}.stat strong{display:block;font-size:25px;letter-spacing:-1px;margin:10px 0 3px}.stat small{font-size:10px;color:#8a95a9}.gradient-bar{height:7px;border-radius:20px;background:linear-gradient(90deg,#ff7900,#ffbd72,#fff,#8cb9ff,#2864d9);margin-top:10px;opacity:.95}
+.content-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:15px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel h3{font-size:14px;margin:0;letter-spacing:-.2px}.muted{font-size:10px;color:#8a95a9}.subject-list{display:grid;grid-template-columns:1fr 1fr;gap:11px}.subject{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fcfdff}.subject .s-emoji{font-size:22px}.subject h4{font-size:13px;margin:9px 0 4px}.subject p{font-size:10px;color:#8290a8;margin:0 0 12px}.subject button{border:0;border-radius:9px;padding:8px 11px;background:#fff0e3;color:#d96800;font-size:10px;font-weight:850}.subject.math button{background:#eaf1ff;color:#2864d9}.motivation{background:#101c3a;color:white;border-radius:16px;padding:17px;line-height:1.6;font-size:12px}.motivation strong{display:block;font-size:13px;margin-bottom:5px}.quick-list{display:grid;gap:9px}.quick{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;font-size:11px;font-weight:700}.quick span{font-size:18px}.quick small{display:block;color:#8792a7;font-size:9px;font-weight:500;margin-top:2px}.coming{margin-top:12px;padding:13px;border:1px dashed #d7dfed;border-radius:12px;color:#8290a8;font-size:11px;line-height:1.6}
+.bottom-nav{display:none}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#101c3a;color:white;padding:11px 16px;border-radius:30px;font-size:12px;box-shadow:var(--shadow);z-index:10}
+@media(max-width:760px){.login-screen{grid-template-columns:1fr}.login-art{min-height:220px;padding:22px 25px}.art-copy{margin:35px 0 25px}.art-copy h1{font-size:42px}.art-copy p{font-size:12px;max-width:310px}.art-bottom{display:none}.login-side{padding:25px 17px 35px}.layout{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:60px;padding:0 16px}.topbar .brand{font-size:16px}.top-right .user-label{display:none}.main{padding:22px 14px 85px}.welcome{align-items:flex-start}.welcome h1{font-size:24px}.date-pill{font-size:9px;padding:8px}.hero{padding:20px}.hero:after{right:10px;font-size:48px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:13px}.stat strong{font-size:23px}.content-grid{grid-template-columns:1fr;gap:0}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:6;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.bottom-nav button{border:0;background:transparent;color:#77839a;font-size:9px;font-weight:750;display:grid;gap:3px;justify-items:center}.bottom-nav button b{font-size:18px}.bottom-nav button.active{color:#e66d00}.subject-list{gap:8px}.subject{padding:11px}}
+@media(max-width:370px){.date-pill{display:none}.hero h2{max-width:230px}.stat strong{font-size:21px}}
+</style></head>
+<body><div class="race-stripe"></div>
+<section id="loginScreen" class="login-screen">
+ <div class="login-art"><div class="brand"><span class="brand-mark">🏁</span>LapSmartTKA</div><div class="art-copy"><div class="eyebrow">YOUR STUDY SEASON STARTS NOW</div><h1>Belajar.<br>Melaju.<br><span style="color:#ffb15c">Raih finis.</span></h1></div><div class="art-bottom"><span class="checkers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> SMALL STEPS. BIG FINISH.</div></div>
+ <div class="login-side"><form class="login-card" id="loginForm"><div style="font-size:25px;margin-bottom:13px">🏎️</div><h2 id="authTitle">Selamat datang!</h2><p class="sub" id="authSubtitle">Masuk ke pit lane belajarmu. Siap memulai sesi hari ini?</p><div id="registerNameWrap" class="hidden"><label class="field"><span>Nama tampilan</span><input id="displayName" autocomplete="name" placeholder="Nama yang akan tampil di dashboard"></label></div><label class="field"><span>Email</span><input id="email" type="email" autocomplete="email" placeholder="nama@email.com" required></label><label class="field"><span>Kata sandi</span><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Minimal 6 karakter" required></label><button class="primary" id="authSubmit" type="submit">Masuk ke LapSmartTKA →</button><button id="switchAuth" type="button" style="width:100%;border:0;background:transparent;color:#2864d9;font-size:12px;font-weight:800;margin-top:15px">Belum punya akun? Daftar di sini</button><div class="login-error" id="loginError" aria-live="polite"></div><p class="demo-note">Tahap 2 · Akun online menggunakan Supabase. Jangan gunakan kata sandi yang sama dengan akun penting lainnya.</p><div class="login-footer">🏁 LapSmartTKA · Your learning race begins here</div></form></div>
+</section>
+<section id="appScreen" class="app hidden">
+ <header class="topbar"><div class="brand"><span class="brand-mark">🏁</span>LapSmartTKA</div><div class="top-right"><span class="user-label" id="topName">Pembalap</span><span class="avatar" id="avatar">P</span><button onclick="logout()" aria-label="Keluar" style="border:0;background:white;color:#78849a;font-size:11px">Keluar ↗</button></div></header>
+ <div class="layout"><aside class="sidebar"><div class="nav-label">MAIN MENU</div><button class="nav-btn active" onclick="showToast('Dashboard adalah halaman utama kamu 🏁')"><span class="ico">🏠</span>Dashboard</button><button class="nav-btn" onclick="showToast('Materi akan hadir pada Tahap 3 📚')"><span class="ico">📚</span>Materi belajar</button><button class="nav-btn" onclick="showToast('Latihan soal akan hadir pada Tahap 4 ✍️')"><span class="ico">📝</span>Latihan soal</button><button class="nav-btn" onclick="showToast('Flashcard akan hadir pada Tahap 5 🃏')"><span class="ico">🃏</span>Flashcard</button><button class="nav-btn" onclick="showToast('Glosarium akan hadir pada Tahap 5 📖')"><span class="ico">📖</span>Glosarium</button><div class="nav-label" style="margin-top:15px">PERFORMA</div><button class="nav-btn" onclick="showToast('Analisis belajar akan hadir pada Tahap 6 📊')"><span class="ico">📊</span>Perkembangan</button><button class="nav-btn" onclick="showToast('Achievement akan hadir pada tahap penyempurnaan 🏆')"><span class="ico">🏆</span>Pencapaian</button><div class="side-tip"><strong>🏎️ Race mindset</strong>Tak harus langsung cepat. Yang penting terus bergerak dan konsisten setiap hari.</div></aside>
+ <main class="main"><div class="welcome"><div><h1>Ready, <span id="helloName">Pembalap</span>? 🏁</h1><p>Setiap sesi belajar membawamu lebih dekat ke garis finis.</p></div><div class="date-pill">📅 MUSIM PERSIAPAN TKA</div></div>
+ <section class="hero"><small>YOUR NEXT DESTINATION</small><h2>Road to TKA 2027 🏆</h2><p>Bangun fondasi Bahasa Indonesia dan Matematika. Fokus pada progresmu sendiri—setiap putaran adalah kesempatan untuk berkembang.</p><div class="track"><i></i></div></section>
+ <section class="stats"><div class="stat"><div class="stat-top">Accuracy rate <span class="stat-icon">🎯</span></div><strong>—</strong><small>Belum ada data latihan</small><div class="gradient-bar"></div></div><div class="stat"><div class="stat-top">Study streak <span class="stat-icon">🔥</span></div><strong>0 hari</strong><small>Mulai bangun konsistensi</small></div><div class="stat"><div class="stat-top">Soal dikerjakan <span class="stat-icon">📝</span></div><strong>0</strong><small>Setiap jawaban berarti</small></div><div class="stat"><div class="stat-top">Topik dikuasai <span class="stat-icon">🏆</span></div><strong>0</strong><small>Target berikutnya menantimu</small></div></section>
+ <div class="content-grid"><div><section class="panel"><div class="panel-head"><h3>📚 Garasi Mata Pelajaran</h3><span class="muted">Pilih sesi belajar</span></div><div class="subject-list"><article class="subject"><div class="s-emoji">📖</div><h4>Bahasa Indonesia</h4><p>Membaca, memahami, dan menalar teks.</p><button onclick="showToast('Materi Bahasa Indonesia segera hadir!')">Lihat materi →</button></article><article class="subject math"><div class="s-emoji">➗</div><h4>Matematika</h4><p>Penalaran, angka, dan pemecahan masalah.</p><button onclick="showToast('Materi Matematika segera hadir!')">Lihat materi →</button></article></div><div class="coming">🚧 <b>Area ini sedang disiapkan.</b><br>Ringkasan materi, latihan, dan pembahasan akan ditambahkan pada tahap berikutnya.</div></section><section class="panel"><div class="panel-head"><h3>📈 Topic-wise Performance</h3><span class="muted">Analisis per topik</span></div><div class="coming">Belum ada data. Setelah kamu mengerjakan latihan, LapSmartTKA akan menampilkan topik yang sudah kuat dan topik yang perlu lebih banyak latihan.</div></section></div>
+ <div><section class="panel"><div class="panel-head"><h3>⚡ Quick Access</h3><span class="muted">Pit stop</span></div><div class="quick-list"><div class="quick"><span>🃏</span><div>Flashcard<small>Ulangi konsep penting</small></div></div><div class="quick"><span>📖</span><div>Glosarium<small>Kenali istilah baru</small></div></div><div class="quick"><span>🎯</span><div>Target belajar<small>Tentukan target sesi</small></div></div></div></section><div class="motivation"><strong>💬 Pit-wall message</strong>“Tidak perlu menjadi yang tercepat hari ini. Cukup jadilah lebih baik daripada dirimu kemarin.”<div style="font-size:10px;color:#b9c9ed;margin-top:9px">KEEP LEARNING. KEEP PUSHING. 🏁</div></div></div></div>
+ </main></div>
+ <nav class="bottom-nav"><button class="active" onclick="showToast('Dashboard 🏠')"><b>🏠</b>Home</button><button onclick="showToast('Materi segera hadir 📚')"><b>📚</b>Materi</button><button onclick="showToast('Latihan segera hadir ✍️')"><b>📝</b>Latihan</button><button onclick="showToast('Flashcard segera hadir 🃏')"><b>🃏</b>Cards</button><button onclick="showToast('Statistik segera hadir 📊')"><b>📊</b>Progres</button></nav>
+</section><div id="toast" class="toast hidden" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "ISI_SUPABASE_PROJECT_URL_DI_SINI";
+const SUPABASE_ANON_KEY = "ISI_SUPABASE_ANON_KEY_DI_SINI";
+let db = null;
+if (window.supabase && !SUPABASE_URL.startsWith("ISI_") && !SUPABASE_ANON_KEY.startsWith("ISI_")) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+const loginScreen=document.getElementById('loginScreen'),appScreen=document.getElementById('appScreen');
+let isRegisterMode=false;
+
+function setAuthMode(register){
+  isRegisterMode=register;
+  document.getElementById('authTitle').textContent=register?'Buat akun pembalap!':'Selamat datang!';
+  document.getElementById('authSubtitle').textContent=register?'Daftar untuk menyimpan perjalanan belajarmu.':'Masuk ke pit lane belajarmu. Siap memulai sesi hari ini?';
+  document.getElementById('registerNameWrap').classList.toggle('hidden',!register);
+  document.getElementById('displayName').required=register;
+  document.getElementById('authSubmit').textContent=register?'Buat akun LapSmartTKA →':'Masuk ke LapSmartTKA →';
+  document.getElementById('switchAuth').textContent=register?'Sudah punya akun? Masuk di sini':'Belum punya akun? Daftar di sini';
+  document.getElementById('password').autocomplete=register?'new-password':'current-password';
+  document.getElementById('loginError').textContent='';
+}
+document.getElementById('switchAuth').addEventListener('click',()=>setAuthMode(!isRegisterMode));
+
+function showDashboard(name){
+  const safeName=(name||'Pembalap').trim()||'Pembalap';
+  document.getElementById('topName').textContent=safeName;
+  document.getElementById('helloName').textContent=safeName;
+  document.getElementById('avatar').textContent=safeName.charAt(0).toUpperCase();
+  loginScreen.classList.add('hidden');
+  appScreen.classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+async function loadProfile(user){
+  let displayName=user.user_metadata?.display_name || user.email?.split('@')[0] || 'Pembalap';
+  if(db){
+    const {data,error}=await db.from('profiles').select('display_name').eq('id',user.id).maybeSingle();
+    if(!error && data?.display_name) displayName=data.display_name;
+  }
+  showDashboard(displayName);
+}
+document.getElementById('loginForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const errorEl=document.getElementById('loginError');
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  const submit=document.getElementById('authSubmit');
+  if(!db){
+    errorEl.textContent='Koneksi Supabase belum diatur. Ikuti panduan Tahap 2 untuk memasukkan Project URL dan anon key.';
+    return;
+  }
+  submit.disabled=true; submit.textContent='Memproses...';
+  try{
+    if(isRegisterMode){
+      const displayName=document.getElementById('displayName').value.trim();
+      const {data,error}=await db.auth.signUp({
+        email,password,
+        options:{data:{display_name:displayName}}
+      });
+      if(error) throw error;
+      if(data.session){
+        await loadProfile(data.user);
+      }else{
+        errorEl.textContent='Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu masuk kembali.';
+      }
+    }else{
+      const {data,error}=await db.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      await loadProfile(data.user);
+    }
+  }catch(err){
+    errorEl.textContent=err.message || 'Terjadi kesalahan. Coba lagi.';
+  }finally{
+    submit.disabled=false;
+    submit.textContent=isRegisterMode?'Buat akun LapSmartTKA →':'Masuk ke LapSmartTKA →';
+  }
+});
+async function logout(){
+  if(db) await db.auth.signOut();
+  appScreen.classList.add('hidden');
+  loginScreen.classList.remove('hidden');
+  document.getElementById('password').value='';
+  window.scrollTo(0,0);
+}
+if(db){
+  db.auth.getSession().then(({data})=>{
+    if(data.session) loadProfile(data.session.user);
+  });
+  db.auth.onAuthStateChange((_event,session)=>{
+    if(session && loginScreen.classList.contains('hidden')===false) loadProfile(session.user);
+  });
+}
+let toastTimer;function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),2300)}
+</script></body></html>
